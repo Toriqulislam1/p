@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git
+.gitignore
+db.sqlite3
+chat_history.db
+.env
+.venv/
+venv/
+env/
