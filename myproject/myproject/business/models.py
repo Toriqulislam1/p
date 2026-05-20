@@ -15,3 +15,21 @@ class BusinessSettings(models.Model):
     class Meta:
         verbose_name = "Business Setting"
         verbose_name_plural = "Business Settings"
+
+
+class BlogPost(models.Model):
+    title = models.CharField(max_length=255)
+    subtitle = models.CharField(max_length=255, blank=True)
+    description = models.TextField(blank=True)
+    thumbnail = models.ImageField(upload_to='blog/thumbnails/', blank=True, null=True)
+    breadcrumb_image = models.ImageField(upload_to='blog/breadcrumbs/', blank=True, null=True)
+    is_published = models.BooleanField(default=False)
+    created_at = models.DateTimeField(auto_now_add=True)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    def __str__(self):
+        return self.title
+
+    class Meta:
+        verbose_name = 'Blog Post'
+        verbose_name_plural = 'Blog Posts'
